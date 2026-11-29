@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMASH — бургерна</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#ffc531;--red:#e63322;--black:#141414;--white:#fffdf7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Rubik',sans-serif;background:var(--white);color:var(--black)}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1150px,92%);margin:0 auto}
+  .bb{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;line-height:.95}
+
+  .ticker{background:var(--black);color:var(--yellow);overflow:hidden;white-space:nowrap;padding:10px 0;font-family:'Bebas Neue';font-size:20px;letter-spacing:2px}
+  .ticker div{display:inline-block;animation:run 22s linear infinite}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  nav{background:var(--yellow);border-bottom:3px solid var(--black)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .logo{font-size:44px}
+  .logo span{color:var(--red)}
+  nav ul{display:flex;gap:28px;list-style:none;font-weight:700;text-transform:uppercase;font-size:14px}
+  .cartbtn{background:var(--black);color:var(--yellow);padding:12px 22px;border-radius:12px;font-weight:700;cursor:pointer;border:none;font:inherit;font-weight:700}
+
+  .hero{background:var(--yellow);padding:60px 0 90px;border-bottom:3px solid var(--black);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px}
+  .hero h1{font-size:clamp(70px,12vw,160px)}
+  .hero h1 em{font-style:normal;color:var(--red);-webkit-text-stroke:3px var(--black)}
+  .hero p{font-size:19px;font-weight:500;margin:20px 0 30px;max-width:440px}
+  .big{display:inline-block;background:var(--red);color:#fff;padding:18px 36px;border-radius:14px;font-weight:700;font-size:18px;border:3px solid var(--black);box-shadow:6px 6px 0 var(--black);transition:.15s}
+  .big:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--black)}
+  .burger{font-size:clamp(160px,26vw,320px);text-align:center;transform:rotate(-8deg);filter:drop-shadow(12px 16px 0 rgba(0,0,0,.2))}
+  .sticker{position:absolute;background:var(--red);color:#fff;border:3px solid var(--black);border-radius:50%;width:120px;height:120px;display:grid;place-items:center;text-align:center;font-family:'Bebas Neue';font-size:26px;line-height:1;transform:rotate(12deg)}
+  .hero .pic{position:relative}
+  .hero .sticker{top:0;right:10%}
+
+  section{padding:90px 0}
+  .title{font-size:clamp(52px,8vw,96px);margin-bottom:40px}
+  .title span{color:var(--red)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+  .card{background:#fff;border:3px solid var(--black);border-radius:22px;padding:24px;box-shadow:6px 6px 0 var(--black);display:flex;flex-direction:column}
+  .card .em{font-size:80px;text-align:center;background:var(--yellow);border-radius:14px;margin-bottom:16px;padding:10px 0}
+  .card h3{font-size:34px}
+  .card p{color:#555;font-size:14px;margin:6px 0 16px;flex:1}
+  .card .row{display:flex;justify-content:space-between;align-items:center}
+  .card .pr{font-family:'Bebas Neue';font-size:32px}
+  .add{background:var(--red);color:#fff;border:2px solid var(--black);border-radius:10px;width:44px;height:44px;font-size:24px;cursor:pointer}
+  .add:active{transform:scale(.9)}
+
+  .combo{background:var(--red);color:#fff;border-top:3px solid var(--black);border-bottom:3px solid var(--black)}
+  .combo .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .combo h2{font-size:clamp(50px,8vw,100px)}
+  .combo p{font-size:18px;max-width:420px}
+  .combo .big{background:var(--yellow);color:var(--black)}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .step{border:3px solid var(--black);border-radius:22px;padding:28px;background:var(--yellow)}
+  .step b{font-family:'Bebas Neue';font-size:60px;color:var(--red);-webkit-text-stroke:2px var(--black)}
+  .step h3{font-size:22px;margin:4px 0}
+
+  footer{background:var(--black);color:#fff;padding:50px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  footer .logo{color:var(--yellow)}
+  footer p{color:#aaa}
+
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--black);color:var(--yellow);padding:14px 22px;border-radius:12px;font-weight:700;transform:translateY(120px);transition:.3s;z-index:30}
+  .toast.on{transform:none}
+  .demo{position:fixed;bottom:18px;left:18px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;z-index:20}
+
+  @media(max-width:800px){
+    nav ul{display:none}
+    .hero .wrap{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="ticker"><div>🍔 СОКОВИТІ СМЕШ-БУРГЕРИ · 🍟 ХРУСТКА КАРТОПЛЯ · 🥤 ДОСТАВКА ЗА 30 ХВ · 🔥 КОМБО -20% ЩОВІВТОРКА · 🍔 СОКОВИТІ СМЕШ-БУРГЕРИ · 🍟 ХРУСТКА КАРТОПЛЯ · 🥤 ДОСТАВКА ЗА 30 ХВ · 🔥 КОМБО -20% ЩОВІВТОРКА ·&nbsp;</div></div>
+
+<nav><div class="wrap">
+  <div class="logo bb">SMASH<span>.</span></div>
+  <ul><li><a href="#menu">Меню</a></li><li><a href="#combo">Комбо</a></li><li><a href="#how">Доставка</a></li></ul>
+  <button class="cartbtn">🛒 <span id="cnt">0</span> · <span id="sum">0</span> ₴</button>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="bb">ГОЛОДНИЙ?<br><em>СМЕШ</em> ЦЕ!</h1>
+      <p>Подвійна яловичина, розплавлений чедер і фірмовий соус. Готуємо за 7 хвилин — привозимо гарячим.</p>
+      <a href="#menu" class="big">Замовити зараз →</a>
+    </div>
+    <div class="pic">
+      <div class="burger">🍔</div>
+      <div class="sticker">ВІД<br>149 ₴</div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <h2 class="title bb">НАШЕ <span>МЕНЮ</span></h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="combo" id="combo">
+  <div class="wrap">
+    <div>
+      <h2 class="bb">КОМБО ДНЯ</h2>
+      <p>Смеш-бургер + картопля фрі + напій на вибір. Усього за 259 ₴ замість 320 ₴.</p>
+    </div>
+    <a href="#" class="big" onclick="add('Комбо дня',259);return false">Хочу комбо 🔥</a>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="title bb">ЯК ЦЕ <span>ПРАЦЮЄ</span></h2>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Обираєш</h3><p>Бургер, снеки й напої у меню.</p></div>
+      <div class="step"><b>02</b><h3>Замовляєш</h3><p>Онлайн або за телефоном.</p></div>
+      <div class="step"><b>03</b><h3>Готуємо</h3><p>Свіжо, на твоїх очах, за 7 хв.</p></div>
+      <div class="step"><b>04</b><h3>Смакуєш</h3><p>Доставка за 30 хв або самовивіз.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div><div class="logo bb">SMASH.</div><p>Демонстраційний сайт бургерної.</p></div>
+  <div><p>📍 вул. Соковита, 7</p><p>🕙 Щодня 10:00 – 23:00</p><p>📞 +380 (00) 000-00-00</p></div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<div class="demo">Демо-сайт · портфоліо</div>
+
+<script>
+  const ITEMS = [
+    ["🍔","Classic Smash","Яловичина, чедер, цибуля, огірок, фірмовий соус",149],
+    ["🥓","Bacon Double","Дві котлети, бекон, подвійний чедер",219],
+    ["🌶️","Hot Chili","Халапеньо, гострий соус, перець чилі",189],
+    ["🍗","Chicken Crispy","Хрустка курка, салат, часниковий соус",169],
+    ["🍟","Картопля фрі","Хрустка, з сіллю та паприкою",69],
+    ["🧅","Цибулеві кільця","8 шт, з соусом BBQ",79],
+    ["🥤","Лимонад","Домашній, 0.5 л",59],
+    ["🍦","Мілкшейк","Ваніль / шоколад / полуниця",89]
+  ];
+  let cnt = 0, sum = 0;
+  const toast = document.getElementById("toast");
+  function add(name, price){
+    cnt++; sum += price;
+    document.getElementById("cnt").textContent = cnt;
+    document.getElementById("sum").textContent = sum;
+    toast.textContent = `+ ${name} у кошику`;
+    toast.classList.add("on");
+    clearTimeout(toast.t); toast.t = setTimeout(() => toast.classList.remove("on"), 1600);
+  }
+  document.getElementById("grid").innerHTML = ITEMS.map(([e,n,d,p]) => `
+    <div class="card">
+      <div class="em">${e}</div>
+      <h3 class="bb">${n}</h3>
+      <p>${d}</p>
+      <div class="row"><span class="pr">${p} ₴</span><button class="add" onclick="add('${n}',${p})">+</button></div>
+    </div>`).join("");
+</script>
+</body>
+</html>
