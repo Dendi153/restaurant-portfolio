@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зерно — кавʼярня</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6efe6;--dark:#2b1d14;--brown:#6b4226;--accent:#c8873e;--muted:#7a6a5d;--card:#fffaf3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1100px,92%);margin:0 auto}
+  h1,h2,h3{font-family:'Playfair Display',serif}
+
+  nav{position:absolute;top:0;left:0;right:0;z-index:5}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:80px;color:#f6efe6}
+  .logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:800}
+  nav ul{display:flex;gap:30px;list-style:none;font-weight:500}
+  .btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:600;transition:.2s;cursor:pointer;border:none;font:inherit;font-weight:600}
+  .btn-acc{background:var(--accent);color:#fff}
+  .btn-acc:hover{background:#b07230}
+  .btn-line{border:1.5px solid #f6efe6;color:#f6efe6}
+
+  .hero{min-height:100vh;display:flex;align-items:center;color:#f6efe6;
+    background:radial-gradient(circle at 75% 45%,rgba(200,135,62,.35),transparent 45%),linear-gradient(160deg,#2b1d14 0%,#3d2718 60%,#1c120c 100%);position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero small{letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .hero h1{font-size:clamp(44px,7vw,84px);line-height:1.05;margin:16px 0 22px}
+  .hero p{color:#d9c8b6;max-width:460px;margin-bottom:34px;font-size:18px}
+  .hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+  .cup{font-size:clamp(140px,22vw,260px);text-align:center;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-16px)}}
+
+  section{padding:100px 0}
+  .head{text-align:center;margin-bottom:54px}
+  .head small{color:var(--accent);letter-spacing:3px;text-transform:uppercase;font-weight:600;font-size:13px}
+  .head h2{font-size:clamp(32px,5vw,48px);margin-top:6px}
+
+  .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+  .tab{padding:10px 22px;border-radius:999px;border:1.5px solid var(--brown);background:none;color:var(--brown);font:inherit;font-weight:600;cursor:pointer}
+  .tab.on{background:var(--brown);color:#fff}
+  .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px 50px}
+  .item{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-bottom:1px dashed #d8c7b3}
+  .item b{font-size:18px}
+  .item span{flex:1;border-bottom:1px dotted #bba68f;transform:translateY(-5px)}
+  .item i{font-style:normal;font-weight:700;color:var(--brown)}
+  .item small{display:block;color:var(--muted);font-size:14px}
+
+  .about{background:var(--dark);color:#f6efe6}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about h2{font-size:clamp(32px,4vw,46px);margin-bottom:20px}
+  .about p{color:#d9c8b6;margin-bottom:16px}
+  .feats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .feat{background:#3a281c;border-radius:20px;padding:26px}
+  .feat div{font-size:34px}
+  .feat b{display:block;margin-top:8px;font-size:17px}
+  .feat small{color:#bfa995}
+
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .box{background:var(--card);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(43,29,20,.06)}
+  .box h3{font-size:22px;margin-bottom:10px}
+  .box p{color:var(--muted)}
+
+  footer{background:var(--dark);color:#bfa995;text-align:center;padding:28px;font-size:14px}
+  .demo{position:fixed;bottom:18px;left:18px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;z-index:20}
+
+  @media(max-width:800px){
+    nav ul{display:none}
+    .hero .wrap,.about .wrap{grid-template-columns:1fr}
+    .cup{order:-1;margin-top:90px}
+  }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo">Зерно.</div>
+  <ul><li><a href="#menu">Меню</a></li><li><a href="#about">Про нас</a></li><li><a href="#contacts">Контакти</a></li></ul>
+  <a href="#contacts" class="btn btn-acc">Забронювати</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <small>Speciality coffee · з 2019</small>
+      <h1>Кава, з якої починається гарний день</h1>
+      <p>Обсмажуємо зерно самі, печемо круасани щоранку й завжди раді вам — на каву з собою чи на довгу розмову.</p>
+      <div class="acts">
+        <a href="#menu" class="btn btn-acc">Переглянути меню</a>
+        <a href="#contacts" class="btn btn-line">Як нас знайти</a>
+      </div>
+    </div>
+    <div class="cup">☕</div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head"><small>Наше меню</small><h2>Що будете сьогодні?</h2></div>
+    <div class="tabs">
+      <button class="tab on" data-c="coffee">Кава</button>
+      <button class="tab" data-c="tea">Чай та інше</button>
+      <button class="tab" data-c="food">Десерти</button>
+    </div>
+    <div class="menu" id="menuList"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Маленька кавʼярня з великою любовʼю до кави</h2>
+      <p>Ми працюємо з фермерами Ефіопії, Колумбії та Бразилії й обсмажуємо зерно невеликими партіями щотижня.</p>
+      <p>У нас затишно працювати з ноутбуком, зустрічатися з друзями або просто взяти лате дорогою на роботу.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><div>🌱</div><b>Свіже зерно</b><small>Обсмажка щотижня</small></div>
+      <div class="feat"><div>🥐</div><b>Своя випічка</b><small>Щоранку з печі</small></div>
+      <div class="feat"><div>📶</div><b>Швидкий Wi-Fi</b><small>І розетки біля столів</small></div>
+      <div class="feat"><div>🐶</div><b>Pet friendly</b><small>Миска води для друзів</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="head"><small>Контакти</small><h2>Заходьте в гості</h2></div>
+    <div class="info">
+      <div class="box"><h3>📍 Адреса</h3><p>вул. Кавова, 12<br>Київ</p></div>
+      <div class="box"><h3>🕗 Графік</h3><p>Пн–Пт: 08:00 – 21:00<br>Сб–Нд: 09:00 – 22:00</p></div>
+      <div class="box"><h3>📞 Звʼязок</h3><p>+380 (00) 000-00-00<br>@zerno_coffee</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>© Зерно. Кавʼярня. Демонстраційний сайт.</footer>
+<div class="demo">Демо-сайт · портфоліо</div>
+
+<script>
+  const MENU = {
+    coffee:[["Еспресо","Класика, 30 мл",45],["Американо","Еспресо + гаряча вода",55],["Капучино","Ніжна молочна піна",70],["Лате","Більше молока, мʼякший смак",75],["Флет вайт","Подвійний еспресо з молоком",80],["Раф ваніль","Вершки та ванільний цукор",90]],
+    tea:[["Чай листовий","Чорний / зелений / трав'яний",50],["Матча лате","Японська матча з молоком",95],["Какао","З маршмелоу",70],["Лимонад","Домашній, сезонний",75]],
+    food:[["Круасан","Вершкове масло",55],["Чізкейк","Нью-Йорк",95],["Брауні","З горіхами",70],["Сирник","Зі сметаною та ягодами",85]]
+  };
+  const list = document.getElementById("menuList");
+  const render = c => list.innerHTML = MENU[c].map(([n,d,p]) =>
+    `<div class="item"><div><b>${n}</b><small>${d}</small></div><span></span><i>${p} ₴</i></div>`).join("");
+  document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+    t.classList.add("on"); render(t.dataset.c);
+  });
+  render("coffee");
+</script>
+</body>
+</html>
